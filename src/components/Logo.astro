@@ -1,0 +1,5 @@
+---
+interface Props { size?: number; titulo?: string }
+const { size = 36, titulo } = Astro.props;
+---
+<img src="/images/logo.svg" width={size} height={size} alt={titulo ?? ''} aria-hidden={titulo ? undefined : 'true'} decoding="async" style="display:block" />

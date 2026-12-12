@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../content/site.json';
+const m = site.marca;
+---
+<Base titulo="Termos de Uso" descricao="Condições de uso do site da Webfoxy." noindex>
+  <div class="narrow">
+    <article class="legal glass">
+      <h1 style="font-size:2rem">Termos de Uso</h1>
+      <p class="draft">Rascunho. Este texto precisa de revisão jurídica antes da publicação oficial.</p>
+
+      <h2>Sobre o site</h2>
+      <p>Este site apresenta os serviços da {m.nome} e permite que você entre em contato. As informações têm caráter geral e não constituem proposta comercial. Uma proposta só existe quando enviada por escrito, com escopo e preço.</p>
+
+      <h2>Uso permitido</h2>
+      <p>Você concorda em usar o site de forma lícita, sem tentar prejudicar seu funcionamento nem enviar conteúdo falso, ofensivo ou que viole direitos de terceiros.</p>
+
+      <h2>Propriedade intelectual</h2>
+      <p>O nome, o logotipo, os textos e o visual do site pertencem à {m.nome}. Não podem ser copiados sem autorização.</p>
+
+      <h2>Projetos demonstrativos</h2>
+      <p>Quando o site exibir exemplos identificados como “projeto demonstrativo”, eles foram criados pela {m.nome} para ilustrar o método de trabalho e não representam clientes reais.</p>
+
+      <h2>Contratação de serviços</h2>
+      <p>Os serviços são contratados por escrito, em contrato próprio, que define escopo, prazo, preço, propriedade do que é entregue e garantia.</p>
+
+      <h2>Privacidade</h2>
+      <p>O tratamento de dados pessoais está descrito na <a href="/privacidade/">Política de Privacidade</a>.</p>
+
+      <h2>Foro</h2>
+      <p>[Definir cidade/foro após revisão jurídica.]</p>
+
+      <p><small>Última atualização: [data].</small></p>
+    </article>
+  </div>
+</Base>

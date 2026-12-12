@@ -1,0 +1,257 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import site from '../content/site.json';
+
+const { marca: m, secoes, hero, problemas, ofertas, processo, porque, publico, exemplos, sobre, piloto, provaSocial, faq, contato } = site;
+const agenda = m.agendaUrl || '#contato';
+const agendaExterna = Boolean(m.agendaUrl);
+const wa = m.whatsapp ? `https://wa.me/${m.whatsapp.replace(/\D/g, '')}` : '';
+const mostrarExemplos = secoes.mostrarExemplos && exemplos.itens.length > 0;
+const mostrarProva = secoes.mostrarProvaSocial && provaSocial.depoimentos.length > 0;
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.itens.map((i) => ({ '@type': 'Question', name: i.pergunta, acceptedAnswer: { '@type': 'Answer', text: i.resposta } })),
+};
+---
+<Base>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+
+  <section class="hero" aria-labelledby="h-hero">
+    <div class="wrap">
+      <div class="hero-card glass">
+        <img class="hero-fox" src="/images/logo-mark.svg" alt="" aria-hidden="true" width="340" height="370" />
+        <span class="pill">{hero.selo}</span>
+        <h1 id="h-hero">{hero.titulo}</h1>
+        <p class="lead">{hero.subtitulo}</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href={agenda} target={agendaExterna ? '_blank' : undefined} rel={agendaExterna ? 'noopener' : undefined}>{hero.botao}</a>
+          <a class="btn btn-ghost" href="#como-funciona">{hero.botaoSecundario}</a>
+        </div>
+        <p class="small-note">{hero.apoio}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="problemas" aria-labelledby="h-prob">
+    <div class="wrap">
+      <h2 id="h-prob" class="reveal">{problemas.titulo}</h2>
+      <ul class="grid c3">
+        {problemas.itens.map((t) => <li class="card glass problem reveal">{t}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section id="servicos" aria-labelledby="h-serv">
+    <div class="wrap">
+      <h2 id="h-serv" class="reveal">{ofertas.titulo}</h2>
+      <div class="grid c3">
+        {ofertas.itens.map((o) => (
+          <article class="card glass reveal">
+            {o.nota && <span class="tag">{o.nota}</span>}
+            <h3>{o.titulo}</h3>
+            <p>{o.texto}</p>
+          </article>
+        ))}
+      </div>
+      <div class="support glass reveal">
+        <h3>{ofertas.suporteTitulo}</h3>
+        <p>{ofertas.suporteTexto}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona" aria-labelledby="h-proc">
+    <div class="wrap">
+      <h2 id="h-proc" class="reveal">{processo.titulo}</h2>
+      <p class="lead reveal">{processo.subtitulo}</p>
+      <ol class="steps" style="list-style:none;padding:0">
+        {processo.passos.map((p) => (
+          <li class="step glass reveal">
+            <h3>{p.titulo}</h3>
+            <p>{p.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="porque" aria-labelledby="h-porque">
+    <div class="wrap">
+      <h2 id="h-porque" class="reveal">{porque.titulo}</h2>
+      <div class="grid c3">
+        {porque.itens.map((i) => (
+          <article class="card glass reveal">
+            <h3>{i.titulo}</h3>
+            <p>{i.texto}</p>
+          </article>
+        ))}
+      </div>
+      <div class="ai glass reveal">
+        <span class="dot" aria-hidden="true"></span>
+        <div>
+          <h3>{porque.iaTitulo}</h3>
+          <p>{porque.iaTexto}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="para-quem" aria-labelledby="h-pub">
+    <div class="wrap">
+      <h2 id="h-pub" class="reveal">{publico.titulo}</h2>
+      <p class="lead reveal">{publico.subtitulo}</p>
+      <div class="grid c2">
+        {publico.nichos.map((n) => (
+          <article class="card glass reveal">
+            <h3>{n.titulo}</h3>
+            <ul class="check">{n.itens.map((i) => <li>{i}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+      <p class="reveal" style="margin-top:24px;font-weight:600">{publico.fecho}</p>
+    </div>
+  </section>
+
+  {mostrarExemplos && (
+    <section id="exemplos" aria-labelledby="h-ex">
+      <div class="wrap">
+        <h2 id="h-ex">{exemplos.titulo}</h2>
+        <p class="notice">{exemplos.aviso}</p>
+        <div class="grid c2">
+          {exemplos.itens.map((e) => (
+            <article class="card glass reveal">
+              <span class="tag">Projeto demonstrativo</span>
+              <h3>{e.titulo}</h3>
+              <p><strong>Problema:</strong> {e.problema}</p>
+              <p><strong>Solução:</strong> {e.solucao}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {mostrarProva && (
+    <section id="resultados" aria-labelledby="h-prova">
+      <div class="wrap">
+        <h2 id="h-prova">{provaSocial.titulo}</h2>
+        <div class="grid c2">
+          {provaSocial.depoimentos.map((d) => (
+            <figure class="card glass" style="margin:0">
+              <blockquote style="margin:0 0 12px">{d.texto}</blockquote>
+              <figcaption><strong>{d.autor}</strong>{d.empresa && `, ${d.empresa}`}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section id="sobre" aria-labelledby="h-sobre">
+    <div class="wrap">
+      <div class="about glass reveal">
+        <div class="avatar">
+          {sobre.foto
+            ? <img src={sobre.foto} alt={`Foto de ${sobre.nome}`} width="200" height="200" loading="lazy" />
+            : <Logo size={110} titulo="Logo da Webfoxy" />}
+        </div>
+        <div>
+          <h2 id="h-sobre">{sobre.titulo}</h2>
+          <p class="who">{sobre.nome} · {sobre.papel}</p>
+          {sobre.paragrafos.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="piloto" aria-labelledby="h-piloto">
+    <div class="wrap">
+      <div class="pilot glass reveal">
+        <h2 id="h-piloto">{piloto.titulo}</h2>
+        <p>{piloto.texto}</p>
+        <a class="btn btn-primary" href="#contato">{piloto.botao}</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="perguntas" aria-labelledby="h-faq">
+    <div class="narrow">
+      <h2 id="h-faq" class="reveal">{faq.titulo}</h2>
+      <div class="faq">
+        {faq.itens.map((i) => (
+          <details class="glass reveal">
+            <summary>{i.pergunta}</summary>
+            <p>{i.resposta}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" aria-labelledby="h-contato">
+    <div class="wrap">
+      <div class="contact glass">
+        <div>
+          <h2 id="h-contato">{contato.titulo}</h2>
+          <p class="lead">{contato.texto}</p>
+          <div class="contact-links">
+            {m.agendaUrl && <a class="btn btn-primary" href={m.agendaUrl} target="_blank" rel="noopener">{contato.botaoAgenda}</a>}
+            {wa && <a class="btn btn-ghost" href={wa} target="_blank" rel="noopener">{contato.botaoWhatsapp}</a>}
+          </div>
+        </div>
+
+        <form class="form" id="form" method="post" action="/api/contato" novalidate>
+          <div class="row">
+            <label>Seu nome<input name="nome" autocomplete="name" required /></label>
+            <label>Empresa<input name="empresa" autocomplete="organization" required /></label>
+          </div>
+          <div class="row">
+            <label>Segmento
+              <select name="segmento" required>
+                <option value="">Selecione</option>
+                {contato.segmentos.map((s) => <option>{s}</option>)}
+              </select>
+            </label>
+            <label>WhatsApp<input name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required /></label>
+          </div>
+          <label>E-mail<input name="email" type="email" autocomplete="email" required /></label>
+          <label>Qual é o seu desafio hoje?<textarea name="mensagem" required></textarea></label>
+          <label class="hp" aria-hidden="true">Não preencha<input name="site" tabindex="-1" autocomplete="off" /></label>
+          <label class="consent">
+            <input type="checkbox" name="consentimento" required />
+            <span>Concordo que a Webfoxy use os dados que informei para retornar meu contato, conforme a <a href="/privacidade/">Política de Privacidade</a>.</span>
+          </label>
+          <button class="btn btn-primary" type="submit">{contato.botaoEnviar}</button>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var form = document.getElementById('form');
+      var status = document.getElementById('status');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        status.className = 'status';
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          status.textContent = 'Preencha todos os campos e aceite o consentimento para enviar.';
+          status.className = 'status err';
+          return;
+        }
+        var btn = form.querySelector('button[type=submit]');
+        btn.disabled = true;
+        status.textContent = 'Enviando...';
+        var dados = Object.fromEntries(new FormData(form).entries());
+        fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) })
+          .then(function (r) { if (!r.ok) throw new Error(); form.reset(); status.textContent = 'Mensagem enviada! Respondo em breve.'; status.className = 'status ok'; })
+          .catch(function () { status.textContent = 'Não consegui enviar agora. Tente novamente em instantes ou use o agendamento.'; status.className = 'status err'; })
+          .finally(function () { btn.disabled = false; });
+      });
+    })();
+  </script>
+</Base>

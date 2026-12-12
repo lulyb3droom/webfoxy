@@ -1,0 +1,168 @@
+{
+  "marca": {
+    "nome": "Webfoxy",
+    "url": "https://www.webfoxy.com.br",
+    "descricaoSeo": "Estúdio que cria sites e sistemas sob medida para pequenas e médias empresas, com diagnóstico, protótipo antes da construção e escopo fechado por escrito. Foco em contabilidade e advocacia.",
+    "email": "",
+    "whatsapp": "",
+    "agendaUrl": "",
+    "instagram": ""
+  },
+  "secoes": {
+    "mostrarExemplos": false,
+    "mostrarProvaSocial": false
+  },
+  "hero": {
+    "selo": "Estúdio de sites e sistemas sob medida",
+    "titulo": "Sua empresa roda em planilhas e WhatsApp?",
+    "subtitulo": "Eu transformo o seu jeito de trabalhar em um sistema sob medida. Você vê o protótipo antes de pagar a construção e fica dono de tudo.",
+    "botao": "Agendar conversa gratuita",
+    "botaoSecundario": "Ver como funciona",
+    "apoio": "Sem compromisso. Você sai da conversa sabendo se faz sentido ou não."
+  },
+  "problemas": {
+    "titulo": "Isso parece com o seu dia a dia?",
+    "itens": [
+      "Você digita a mesma informação em três lugares.",
+      "A informação do cliente está espalhada entre planilha, e-mail e WhatsApp.",
+      "Prazos escapam porque ninguém avisa na hora certa.",
+      "Só uma pessoa sabe como a planilha funciona.",
+      "Você cobra documentos do cliente o tempo todo, na mão.",
+      "Você só sabe em que pé está cada trabalho perguntando à equipe."
+    ]
+  },
+  "ofertas": {
+    "titulo": "O que eu faço",
+    "itens": [
+      {
+        "titulo": "Diagnóstico",
+        "texto": "Mapeio o processo, entrevisto a equipe e entrego escopo escrito e protótipo navegável. Você decide com clareza antes de gastar com construção.",
+        "nota": "Etapa paga"
+      },
+      {
+        "titulo": "Sites profissionais",
+        "texto": "Sites e páginas de captação que você mesmo edita, sem depender de mim.",
+        "nota": ""
+      },
+      {
+        "titulo": "Sistemas sob medida",
+        "texto": "Sistemas internos, portais do cliente e automações que tiram trabalho repetitivo da sua equipe.",
+        "nota": ""
+      }
+    ],
+    "suporteTitulo": "Suporte mensal opcional",
+    "suporteTexto": "Cuido de ajustes, dúvidas e melhorias. Você escolhe se contrata."
+  },
+  "processo": {
+    "titulo": "Como funciona",
+    "subtitulo": "Um método claro, do primeiro papo à entrega. Você sabe sempre em que etapa está.",
+    "passos": [
+      { "titulo": "Conversa", "texto": "30 minutos, gratuita. Entendo o seu desafio." },
+      { "titulo": "Diagnóstico", "texto": "Mapeio o processo e converso com quem o executa." },
+      { "titulo": "Protótipo", "texto": "Você clica, testa e ajusta antes de pagar a construção." },
+      { "titulo": "Proposta", "texto": "Escopo e preço fechados por escrito." },
+      { "titulo": "Construção", "texto": "Desenvolvo com entregas parciais que você acompanha." },
+      { "titulo": "Testes", "texto": "Testo com dados reais, junto com você." },
+      { "titulo": "Entrega e suporte", "texto": "Você recebe tudo, treinamento e garantia de 60 dias." }
+    ]
+  },
+  "porque": {
+    "titulo": "Por que trabalhar comigo",
+    "itens": [
+      { "titulo": "Você é dono de tudo", "texto": "Domínio, contas e código ficam em seu nome." },
+      { "titulo": "Protótipo antes de pagar", "texto": "Você vê como vai funcionar antes de pagar a construção." },
+      { "titulo": "Escopo e preço fechados", "texto": "Tudo por escrito, sem surpresa no meio do caminho." },
+      { "titulo": "Garantia de 60 dias", "texto": "Depois da entrega, você aciona a garantia a qualquer momento: agenda uma call e eu entendo o problema." },
+      { "titulo": "Você escolhe", "texto": "Mantém sozinho, com outro profissional ou comigo." }
+    ],
+    "iaTitulo": "Uso inteligência artificial, com transparência",
+    "iaTexto": "Uso IA para entregar mais rápido. Eu reviso, testo e respondo pelo resultado."
+  },
+  "publico": {
+    "titulo": "Para quem é",
+    "subtitulo": "Feito para empresas de 5 a 100 pessoas, sem equipe de TI, que hoje vivem de planilha, e-mail e WhatsApp.",
+    "nichos": [
+      {
+        "titulo": "Escritórios de contabilidade",
+        "itens": [
+          "Portal para o cliente enviar documentos",
+          "Controle de obrigações e prazos por cliente",
+          "Checklist de fechamento mensal",
+          "Cobrança automática de pendências"
+        ]
+      },
+      {
+        "titulo": "Escritórios de advocacia",
+        "itens": [
+          "Acompanhamento de processos e prazos com alertas",
+          "Fichas de clientes e casos em um só lugar",
+          "Geração de documentos a partir de modelos",
+          "Portal para o cliente consultar o andamento"
+        ]
+      }
+    ],
+    "fecho": "Outro segmento? Se tem processo repetitivo, vamos conversar."
+  },
+  "exemplos": {
+    "titulo": "Exemplos de solução",
+    "aviso": "Estes são projetos criados por mim para demonstrar o método. Não são clientes reais.",
+    "itens": []
+  },
+  "sobre": {
+    "titulo": "Sobre mim",
+    "nome": "Luna Araujo",
+    "papel": "Fundadora da Webfoxy",
+    "paragrafos": [
+      "Sou Luna, publicitária de formação. Desde 2020 trabalho com webdesign em WordPress e criação de conteúdo digital.",
+      "Minha força está em estruturar sistemas: converso com você e com sua equipe, entendo como o trabalho acontece de verdade e organizo isso em um briefing claro, inclusive para orientar a inteligência artificial na construção.",
+      "Criei a Webfoxy para fazer isso do jeito que eu gostaria de ser atendida: você entende o que está comprando, é dono do que recebe e não fica refém de ninguém."
+    ],
+    "foto": null
+  },
+  "piloto": {
+    "titulo": "Projetos piloto: vagas limitadas",
+    "texto": "Estou abrindo vagas para os primeiros projetos com condição especial de preço. Em troca, peço autorização para documentar o caso, sempre com a sua aprovação antes de publicar qualquer coisa.",
+    "botao": "Quero saber mais"
+  },
+  "provaSocial": {
+    "titulo": "Clientes e resultados",
+    "depoimentos": []
+  },
+  "faq": {
+    "titulo": "Perguntas frequentes",
+    "itens": [
+      {
+        "pergunta": "Quanto custa?",
+        "resposta": "Depende do que precisa ser construído. Depois do diagnóstico, você recebe escopo e preço fechados por escrito. A conversa inicial é gratuita; o diagnóstico é a primeira etapa paga."
+      },
+      {
+        "pergunta": "Quanto tempo demora?",
+        "resposta": "Depende do tamanho do projeto. O prazo vem junto com o escopo, por escrito, antes de você aprovar a construção."
+      },
+      {
+        "pergunta": "De quem é o sistema?",
+        "resposta": "Seu. Domínio, contas e código ficam em seu nome. Você pode manter sozinho, com outro profissional ou comigo."
+      },
+      {
+        "pergunta": "E a manutenção depois da entrega?",
+        "resposta": "O suporte mensal é opcional: cuido de ajustes, dúvidas e melhorias. Além disso, há 60 dias de garantia, que você pode acionar a qualquer momento agendando uma call para eu entender o problema."
+      },
+      {
+        "pergunta": "Você usa inteligência artificial?",
+        "resposta": "Sim. Uso IA para entregar mais rápido. Eu reviso, testo e respondo pelo resultado. Antes de começar, conversamos sobre quais dados do seu negócio podem ou não passar por essas ferramentas."
+      },
+      {
+        "pergunta": "Meus dados estão seguros?",
+        "resposta": "Combinamos por escrito quais dados serão tratados, quem tem acesso e onde ficam guardados, seguindo a LGPD. Em escritórios de contabilidade e advocacia, as proteções são definidas já no diagnóstico."
+      }
+    ]
+  },
+  "contato": {
+    "titulo": "Vamos conversar?",
+    "texto": "Conte o seu desafio ou agende direto uma conversa gratuita de 30 minutos. Respondo pessoalmente.",
+    "botaoAgenda": "Agendar conversa gratuita",
+    "botaoWhatsapp": "Chamar no WhatsApp",
+    "botaoEnviar": "Enviar mensagem",
+    "segmentos": ["Contabilidade", "Advocacia", "Outro segmento"]
+  }
+}

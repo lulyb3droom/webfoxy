@@ -1,0 +1,155 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import site from '../content/site.json';
+
+interface Props { titulo?: string; descricao?: string; noindex?: boolean }
+const { titulo, descricao = site.marca.descricaoSeo, noindex = false } = Astro.props;
+const m = site.marca;
+const pageTitle = titulo ? `${titulo} | ${m.nome}` : `${m.nome} | Sites e sistemas sob medida para sua empresa`;
+const canonical = new URL(Astro.url.pathname, m.url).href;
+const agenda = m.agendaUrl || '/#contato';
+const nav = [
+  ['/#problemas', 'Problemas'],
+  ['/#servicos', 'Serviços'],
+  ['/#como-funciona', 'Como funciona'],
+  ['/#para-quem', 'Para quem'],
+  ['/#sobre', 'Sobre'],
+  ['/#perguntas', 'Perguntas'],
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: m.nome,
+  url: m.url,
+  description: m.descricaoSeo,
+  areaServed: { '@type': 'Country', name: 'Brasil' },
+  founder: { '@type': 'Person', name: site.sobre.nome },
+  serviceType: ['Criação de sites', 'Sistemas sob medida', 'Diagnóstico de processos'],
+  ...(m.email ? { email: m.email } : {}),
+  ...(m.whatsapp ? { telephone: `+${m.whatsapp}` } : {}),
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#e44438" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var t = null;
+        try { t = localStorage.getItem('wf-tema'); } catch (e) {}
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        d.setAttribute('data-theme', t);
+      })();
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true"></div>
+    <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+    <header class="header">
+      <div class="wrap">
+        <div class="nav glass">
+          <a class="brand" href="/" aria-label={`${m.nome}, página inicial`}>
+            <Logo size={34} /> {m.nome}
+          </a>
+          <nav class="menu" id="menu" aria-label="Principal">
+            {nav.map(([href, rotulo]) => <a href={href}>{rotulo}</a>)}
+          </nav>
+          <div class="nav-actions">
+            <button class="icon-btn" id="tema" type="button" aria-label="Alternar modo claro e escuro">◐</button>
+            <a class="btn btn-primary nav-cta" href={agenda}>Agendar conversa</a>
+            <button class="icon-btn burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="conteudo"><slot /></main>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot glass">
+          <span>© {new Date().getFullYear()} {m.nome}. Todos os direitos reservados.</span>
+          <nav aria-label="Rodapé">
+            <a href="/privacidade/">Política de privacidade</a>
+            <a href="/termos/">Termos de uso</a>
+            <button type="button" id="cookies-config" class="btn-link" style="background:none;border:0;padding:0;font:inherit;color:var(--text);text-decoration:underline;cursor:pointer">Preferências de cookies</button>
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+    <div class="cookie glass" id="cookie" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
+      <p>
+        Este site usa apenas o essencial para funcionar (como lembrar o modo claro ou escuro). Não usamos cookies de
+        publicidade. Se um dia ativarmos medição de visitas, só será com o seu aceite.
+        <a href="/privacidade/">Saiba mais</a>.
+      </p>
+      <div class="cta-row">
+        <button type="button" class="btn btn-primary" data-cookie="aceito">Aceitar</button>
+        <button type="button" class="btn btn-ghost" data-cookie="recusado">Recusar</button>
+      </div>
+    </div>
+
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        var temaBtn = document.getElementById('tema');
+        temaBtn.addEventListener('click', function () {
+          var t = d.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          d.setAttribute('data-theme', t);
+          try { localStorage.setItem('wf-tema', t); } catch (e) {}
+        });
+
+        var burger = document.getElementById('burger');
+        var menu = document.getElementById('menu');
+        burger.addEventListener('click', function () {
+          var open = menu.classList.toggle('open');
+          burger.setAttribute('aria-expanded', String(open));
+        });
+        menu.addEventListener('click', function (e) {
+          if (e.target.tagName === 'A') { menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
+        });
+
+        var banner = document.getElementById('cookie');
+        var escolha = null;
+        try { escolha = localStorage.getItem('wf-cookies'); } catch (e) {}
+        if (!escolha) banner.classList.add('show');
+        banner.addEventListener('click', function (e) {
+          var v = e.target.getAttribute && e.target.getAttribute('data-cookie');
+          if (!v) return;
+          try { localStorage.setItem('wf-cookies', v); } catch (err) {}
+          banner.classList.remove('show');
+        });
+        document.getElementById('cookies-config').addEventListener('click', function () { banner.classList.add('show'); });
+
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (es) {
+            es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+          }, { threshold: 0.12 });
+          document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+        } else {
+          document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../content/site.json';
+const m = site.marca;
+const canal = m.email ? m.email : 'o formulário de contato deste site';
+---
+<Base titulo="Política de Privacidade" descricao="Como a Webfoxy trata os seus dados pessoais, conforme a LGPD." noindex>
+  <div class="narrow">
+    <article class="legal glass">
+      <h1 style="font-size:2rem">Política de Privacidade</h1>
+      <p class="draft">Rascunho. Este texto precisa de revisão jurídica antes da publicação oficial.</p>
+
+      <h2>Quem somos</h2>
+      <p>A {m.nome}, de responsabilidade de {site.sobre.nome}, é a controladora dos dados pessoais tratados neste site. [Incluir razão social e CNPJ ou CPF quando houver.]</p>
+
+      <h2>Quais dados coletamos</h2>
+      <p>Apenas os que você informa no formulário de contato: nome, empresa, segmento, WhatsApp, e-mail e a descrição do seu desafio.</p>
+
+      <h2>Para que usamos</h2>
+      <p>Para responder ao seu contato, agendar a conversa inicial e, se você quiser, elaborar uma proposta. Base legal: o seu consentimento e a execução de procedimentos preliminares a um contrato (LGPD, art. 7º, I e V).</p>
+
+      <h2>Com quem compartilhamos</h2>
+      <p>Não vendemos seus dados. Usamos serviços de terceiros apenas para operar o site: hospedagem, envio de e-mail e ferramenta de agendamento. [Listar os fornecedores definitivos.]</p>
+
+      <h2>Cookies</h2>
+      <p>Usamos somente o armazenamento essencial do navegador, como a lembrança do modo claro/escuro e da sua escolha sobre cookies. Não usamos cookies de publicidade. Qualquer ferramenta de medição só será ativada com o seu aceite, e você pode recusar ou mudar a escolha a qualquer momento em “Preferências de cookies”, no rodapé.</p>
+
+      <h2>Por quanto tempo guardamos</h2>
+      <p>Pelo tempo necessário para atender ao seu contato e cumprir obrigações legais. [Definir prazo.]</p>
+
+      <h2>Seus direitos</h2>
+      <p>Você pode pedir confirmação do tratamento, acesso, correção, anonimização, portabilidade, eliminação dos dados e revogação do consentimento. Fale com a gente por {canal}.</p>
+
+      <p><small>Última atualização: [data].</small></p>
+    </article>
+  </div>
+</Base>
