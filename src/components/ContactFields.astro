@@ -1,0 +1,29 @@
+---
+import site from '../content/site.json';
+const { contato } = site;
+---
+<div class="row">
+  <label>Seu nome<input name="nome" autocomplete="name" required /></label>
+  <label>Empresa<input name="empresa" autocomplete="organization" required /></label>
+</div>
+<div class="row challenge">
+  <label>Segmento
+    <select name="segmento" required>
+      <option value="">Selecione</option>
+      {contato.segmentos.map((s) => <option>{s}</option>)}
+    </select>
+  </label>
+  <label>Qual é o seu desafio hoje?<textarea name="mensagem" required></textarea></label>
+</div>
+<div class="row">
+  <label>WhatsApp<input name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required /></label>
+  <label>E-mail<input name="email" type="email" autocomplete="email" required /></label>
+</div>
+<label class="consent">
+  <input type="checkbox" name="consentimento" required />
+  <span>Concordo que a Webfoxy use os dados que informei para retornar meu contato, conforme a <a href="/privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+</label>
+
+<style>
+  .row.challenge { grid-template-columns: 1fr; }
+</style>

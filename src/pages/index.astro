@@ -1,4 +1,6 @@
 ---
+import WhatsApp from '../components/WhatsApp.astro';
+import ContactFields from '../components/ContactFields.astro';
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import site from '../content/site.json';
@@ -215,25 +217,7 @@ const faqLd = {
         </div>
 
         <form class="form" id="form" method="post" data-whatsapp={wa}>
-          <div class="row">
-            <label>Seu nome<input name="nome" autocomplete="name" required /></label>
-            <label>Empresa<input name="empresa" autocomplete="organization" required /></label>
-          </div>
-          <div class="row">
-            <label>Segmento
-              <select name="segmento" required>
-                <option value="">Selecione</option>
-                {contato.segmentos.map((s) => <option>{s}</option>)}
-              </select>
-            </label>
-            <label>WhatsApp<input name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required /></label>
-          </div>
-          <label>E-mail<input name="email" type="email" autocomplete="email" required /></label>
-          <label>Qual é o seu desafio hoje?<textarea name="mensagem" required></textarea></label>
-          <label class="consent">
-            <input type="checkbox" name="consentimento" required />
-            <span>Concordo que a Webfoxy use os dados que informei para retornar meu contato, conforme a <a href="/privacidade/">Política de Privacidade</a>.</span>
-          </label>
+          <ContactFields />
           <button class="btn btn-primary" type="submit" disabled>{contato.botaoEnviar}</button>
           <p class="status">{wa ? 'Revise a mensagem no WhatsApp e toque em Enviar para concluir.' : 'WhatsApp indisponível no momento.'}</p>
           <noscript>Ative o JavaScript para preparar sua mensagem.</noscript>
@@ -242,15 +226,18 @@ const faqLd = {
     </div>
   </section>
 
+  {wa && <WhatsApp />}
+
   <script is:inline>
     (function () {
       const form = document.getElementById('form');
       const destino = form.dataset.whatsapp;
       if (!destino) return;
 
-      form.addEventListener('submit', (event) => {
+      function abrirWhatsApp(event) {
+        if (event.defaultPrevented) return;
         event.preventDefault();
-        const dados = new FormData(form);
+        const dados = new FormData(event.currentTarget);
         const mensagem = [
           'Olá, Webfoxy! Vim pelo site e gostaria de conversar sobre minha empresa.',
           '',
@@ -265,7 +252,9 @@ const faqLd = {
         ].join('\n');
 
         window.location.assign(destino + '?text=' + encodeURIComponent(mensagem));
-      });
+      }
+      form.addEventListener('submit', abrirWhatsApp);
+      document.getElementById('wa-steps').addEventListener('submit', abrirWhatsApp);
       form.querySelector('button[type="submit"]').disabled = false;
     })();
   </script>
