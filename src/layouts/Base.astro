@@ -75,7 +75,7 @@ const jsonLd = {
           </nav>
           <div class="nav-actions">
             <button class="icon-btn" id="tema" type="button" aria-label="Alternar modo claro e escuro">◐</button>
-            <a class="btn btn-primary nav-cta" href={agenda}>Agendar conversa</a>
+            <a class="btn btn-primary nav-cta" href={agenda} target={m.agendaUrl ? "_blank" : undefined} rel={m.agendaUrl ? "noopener" : undefined}>Agendar conversa</a>
             <button class="icon-btn burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
           </div>
         </div>
