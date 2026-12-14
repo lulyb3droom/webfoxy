@@ -1,0 +1,68 @@
+---
+import '@fontsource-variable/cormorant-garamond';
+import '@fontsource-variable/manrope';
+import '../common.css';
+import './theme.css';
+import Menu from '../Menu.astro';
+import DemoBar from '../DemoBar.astro';
+const { title, panel = false } = Astro.props;
+const root = '/modelos/auren/';
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {!import.meta.env.DEV && (
+      <meta
+        http-equiv="Content-Security-Policy"
+        content="form-action 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'"
+      />
+    )}
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title} | Auren · Demonstração</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Pular para conteúdo
+    </a>
+    <DemoBar id="auren" panel={panel} />
+    <header>
+      <a class="logo" href={root}>
+        AUREN<small>Arquitetura & Interiores</small>
+      </a>
+      {!panel && (
+        <Menu
+          root={root}
+          items={[
+            ['sobre', 'Escritório'],
+            ['projetos', 'Projetos'],
+            ['servicos', 'Serviços e processo'],
+            ['contato', 'Solicitar orçamento'],
+          ]}
+        />
+      )}
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer>
+      <span>Auren Arquitetura & Interiores · Estúdio fictício</span>
+      <a href={root + 'privacidade/'}>Privacidade</a>
+      <a href={root + 'contato/'}>Orçamento simulado</a>
+    </footer>
+  </body>
+</html>
+<style>
+  .logo {
+    font: 500 2rem/1 var(--display);
+    letter-spacing: 0.18em;
+  }
+  small {
+    display: block;
+    letter-spacing: 0.17em;
+    font: 600 0.55rem/2 var(--body);
+    text-transform: uppercase;
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+const { items, root } = Astro.props;
+---
+
+<button class="menu-toggle" hidden aria-expanded="false" aria-controls="navigation">
+  Menu
+</button>
+<nav aria-label="Principal" id="navigation">
+  {items.map(([slug, label]) => {
+    const href = root + (slug ? slug + '/' : '');
+    return (
+      <a
+        href={href}
+        aria-current={Astro.url.pathname === href ? 'page' : undefined}
+        class:list={[slug === 'contato' && 'action']}
+      >
+        {label}
+      </a>
+    );
+  })}
+</nav>
+<script>
+  const menu = document.querySelector('.menu-toggle') as HTMLButtonElement;
+  menu.hidden = false;
+  menu.onclick = () =>
+    menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      menu.setAttribute('aria-expanded', 'false');
+      menu.focus();
+    }
+  });
+</script>

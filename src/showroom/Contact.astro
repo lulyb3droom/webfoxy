@@ -1,0 +1,98 @@
+---
+const { services, budget = false } = Astro.props;
+---
+
+<p>
+  <strong>Simulação. Use apenas dados fictícios.</strong> Os campos não serão enviados nem salvos.
+</p>
+<form autocomplete="off" spellcheck="false" method="post">
+  <label>
+    Nome
+    <input required maxlength="80" pattern=".*\S.*" />
+  </label>
+  {!budget && (
+    <label>
+      Empresa
+      <input required maxlength="100" />
+    </label>
+  )}
+  <label>
+    E-mail
+    <input type="email" required maxlength="120" placeholder="nome@empresa.example" />
+  </label>
+  <label>
+    Telefone
+    <input
+      type="tel"
+      required
+      pattern="[0-9]{8,15}"
+      title="Digite de 8 a 15 números com DDD"
+      placeholder="Somente números com DDD"
+    />
+  </label>
+  <label>
+    Serviço de interesse
+    <select required>
+      <option value="">Selecione</option>
+      {services.map((s) => (
+        <option>{s.title}</option>
+      ))}
+    </select>
+  </label>
+  {budget ? (
+    <label>
+      Área aproximada em m²
+      <input type="number" min="1" max="100000" required />
+    </label>
+  ) : (
+    <label>
+      Porte da empresa
+      <select required>
+        <option value="">Selecione</option>
+        {['Autônomo', 'MEI', 'Microempresa', 'Pequena empresa', 'Média empresa'].map((x) => (
+          <option>{x}</option>
+        ))}
+      </select>
+    </label>
+  )}
+  <label class="wide">
+    Mensagem<textarea rows="4" spellcheck="false" maxlength="1200" required></textarea>
+  </label>
+  <noscript>Ative o JavaScript para simular o envio.</noscript>
+  <button disabled type="submit" class="action wide">
+    {budget ? 'Simular solicitação de orçamento' : 'Simular envio'}
+  </button>
+</form>
+<p role="status" tabindex="-1"></p>
+<script>
+  const form = document.querySelector('form')!;
+  window.addEventListener('pagehide', () => form.reset());
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    form.reset();
+    const result = form.nextElementSibling as HTMLElement;
+    result.textContent = 'Recebimento simulado com sucesso. Nenhum dado foi enviado ou salvo.';
+    result.focus();
+  });
+  form.querySelector('button')!.disabled = false;
+</script>
+<style>
+  form {
+    display: grid;
+    gap: 20px;
+    max-width: 780px;
+  }
+  label {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+  }
+  .wide {
+    grid-column: 1/-1;
+  }
+  @media (min-width: 700px) {
+    form {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

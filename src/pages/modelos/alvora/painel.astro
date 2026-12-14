@@ -1,0 +1,16 @@
+---
+import Layout from '../../../showroom/alvora/Layout.astro';
+import Panel from '../../../showroom/Panel.astro';
+---
+
+<Layout title="Painel" panel>
+  <Panel title="Central de gestão">
+    <label>
+      Perfil simulado<select id="profile"></select>
+    </label>
+    <span>Simulação visual de permissões, sem autenticação real.</span>
+  </Panel>
+</Layout>
+<script>
+  import '../../../showroom/alvora/admin';
+</script>

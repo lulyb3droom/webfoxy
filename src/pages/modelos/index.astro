@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro';
+import { catalog } from '../../showroom/catalog';
+import site from '../../content/site.json';
+---
+
+<Base
+  titulo="Modelos de sites e painéis interativos"
+  descricao="Conheça os sites demonstrativos da Webfoxy para contabilidade e arquitetura. Teste a edição de conteúdo, o portfólio e a gestão de oportunidades."
+>
+  <meta
+    slot="social"
+    property="og:image"
+    content={new URL('/modelos/showroom.jpg', site.marca.url).href}
+  />
+  <section class="wrap">
+    <h1>Explore nossas possibilidades.</h1>
+    <p class="lead">
+      Escolha um segmento, navegue pelo site e experimente o painel de gestão. As empresas e os projetos
+      são fictícios.
+    </p>
+    <div class="models">
+      {catalog.map((m) => (
+        <article class="glass">
+          <img src={'/modelos/' + m.id + '/0.webp'} alt={m.alt} width="620" height="620" />
+          <div class="copy">
+            <small>Projeto conceitual · {m.segment}</small>
+            <h2>{m.name}</h2>
+            <p>{m.description}</p>
+            <ul>
+              {m.features.map((f) => (
+                <li>{f}</li>
+              ))}
+            </ul>
+            <div class="cta-row">
+              <a class="btn btn-primary" href={'/modelos/' + m.id + '/'}>
+                Explorar site
+              </a>
+              <a class="btn btn-ghost" href={'/modelos/' + m.id + '/painel/'}>
+                Explorar painel
+              </a>
+            </div>
+            <a class="request" href="/#contato">
+              Solicitar projeto personalizado
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .models {
+    display: grid;
+    gap: 24px;
+    margin-top: 40px;
+  }
+  @media (min-width: 850px) {
+    .models {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  article {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  img {
+    width: 100%;
+    height: clamp(220px, 22vw, 350px);
+    object-fit: cover;
+    object-position: center 35%;
+  }
+  .copy {
+    padding: clamp(20px, 3vw, 34px);
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+  h2 {
+    font-size: clamp(1.55rem, 2vw, 2rem);
+    margin: 14px 0;
+  }
+  small {
+    color: var(--muted);
+  }
+  ul {
+    margin: 0 0 26px;
+    padding-left: 20px;
+  }
+  .cta-row {
+    margin-top: auto;
+  }
+  .request {
+    margin-top: 20px;
+    font-weight: 600;
+  }
+</style>

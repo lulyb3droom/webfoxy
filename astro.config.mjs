@@ -12,6 +12,14 @@ const isDev = process.argv.includes('dev');
 
 export default defineConfig({
   site,
-  integrations: [sitemap(), ...(isDev ? [react(), keystatic()] : [])],
+  integrations: [
+    sitemap({
+      filter: (url) => {
+        const { pathname } = new URL(url);
+        return !pathname.startsWith('/modelos/') || pathname === '/modelos/';
+      },
+    }),
+    ...(isDev ? [react(), keystatic()] : []),
+  ],
   build: { inlineStylesheets: 'auto' },
 });
