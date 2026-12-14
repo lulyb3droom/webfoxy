@@ -1,0 +1,295 @@
+---
+import Layout from '../../../showroom/alvora/Layout.astro';
+import { pages, services, posts, team, faq } from '../../../showroom/alvora/content';
+import Contact from '../../../showroom/Contact.astro';
+import Privacy from '../../../showroom/Privacy.astro';
+import Filter from '../../../showroom/Filter.astro';
+export function getStaticPaths() {
+  return [
+    ...pages.map((page) => ({ params: { path: page.slug || undefined }, props: { page } })),
+    ...services.map((service) => ({
+      params: { path: 'servicos/' + service.slug },
+      props: { page: service, service },
+    })),
+    ...posts.map((post) => ({ params: { path: 'blog/' + post.slug }, props: { page: post, post } })),
+  ];
+}
+const { page, service, post } = Astro.props;
+const root = '/modelos/alvora/';
+const home = !page.slug;
+const photo = (i) => root + i + '.webp';
+const more = posts
+  .filter((p) => p !== post && p.slug !== post?.slug)
+  .sort((a, b) => Number(b.category === post?.category) - Number(a.category === post?.category));
+---
+
+<Layout title={page.title}>
+  {home ? (
+    <section class="hero">
+      <div>
+        <small>Gestão contábil · Ribeirão Preto, SP</small>
+        <h1 data-title>{page.title}</h1>
+        <p data-text>{page.text}</p>
+        <a class="action" href={root + 'contato/'}>
+          Agendar uma conversa
+        </a>{' '}
+        <a class="second" href="#servicos">
+          Ver serviços
+        </a>
+      </div>
+      <img src={photo(0)} alt="Consultora em uma reunião no escritório" width="620" height="620" />
+    </section>
+  ) : (
+    <section class="intro">
+      <small>{service ? 'Serviço' : post ? post.category : 'Alvora Gestão Contábil'}</small>
+      <h1 data-title>{page.title}</h1>
+      <p data-text>{page.text}</p>
+    </section>
+  )}
+  {(home || page.slug === 'sobre') && (
+    <section class="split">
+      <img src={photo(1)} alt="Sala de atendimento da Alvora" loading="lazy" />
+      <div>
+        <small>O escritório</small>
+        <h2>{home ? pages[1].title : 'O que guia nosso trabalho'}</h2>
+        <p>
+          {home
+            ? pages[1].text
+            : 'Priorizamos reuniões com pauta definida e entregas que a equipe consegue consultar depois, do relatório de caixa ao calendário mensal.'}
+        </p>
+        <b>Indicadores fictícios</b>
+        <div class="metrics">
+          <span>120 empresas</span>
+          <span>8 especialistas</span>
+        </div>
+        <a href={root + 'equipe/'}>Conhecer a equipe</a>
+      </div>
+    </section>
+  )}
+  {(home || page.slug === 'servicos') && (
+    <section id="servicos">
+      <h2>{home ? 'Como podemos ajudar?' : 'Áreas de atuação'}</h2>
+      <div class="cards">
+        {services.map((s, i) => (
+          <a href={root + 'servicos/' + s.slug + '/'}>
+            <small>0{i + 1}</small>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <u>Conhecer serviço</u>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+  {service && (
+    <section class="split">
+      <img src={photo(2)} alt="Análise de demonstrativos" />
+      <div>
+        <h2>Para quem</h2>
+        <p>{service.audience}.</p>
+        <h3>Benefícios</h3>
+        <p>{service.benefits}.</p>
+        <h3>Dúvidas sobre o serviço</h3>
+        <details>
+          <summary>{service.question}</summary>
+          <p>{service.answer}</p>
+        </details>
+        <details>
+          <summary>O que levar à primeira conversa?</summary>
+          <p>Uma descrição da rotina atual e das principais dúvidas já é suficiente.</p>
+        </details>
+      </div>
+    </section>
+  )}
+  {(home || page.slug === 'sobre') && (
+    <section class="dark">
+      <small>Nosso diferencial</small>
+      <h2>Uma pessoa de referência em cada etapa.</h2>
+      <p>
+        Atendemos pequenas e médias empresas, MEIs e profissionais autônomos. Um consultor acompanha o
+        histórico das decisões e explica as variações nos relatórios.
+      </p>
+      <ol>
+        <li>Conversamos sobre prioridades.</li>
+        <li>Mapeamos documentos e prazos.</li>
+        <li>Revisamos o resultado juntos a cada mês.</li>
+      </ol>
+    </section>
+  )}
+  {(home || page.slug === 'equipe') && (
+    <section>
+      <h2>Quem acompanha você</h2>
+      <div class="split">
+        {team.map((t, i) => (
+          <div data-team={i}>
+            <img src={photo(t.image)} loading="lazy" alt={'Retrato conceitual de ' + t.title} />
+            <h3>{t.title}</h3>
+            <p>{t.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+  {post && (
+    <article>
+      <p>
+        Por {post.author} · Revisão de {post.reviewer} · Equipe fictícia
+      </p>
+      <p>
+        Publicado em {post.date} · Atualizado em {post.updated}
+      </p>
+      <img src={photo(post.image)} alt={'Ilustração editorial de ' + post.category} />
+      <p>{post.body}</p>
+      <p>Este exemplo educativo não substitui orientação contábil individualizada.</p>
+    </article>
+  )}
+  {(home || page.slug === 'blog' || post) && (
+    <section>
+      <h2>{post ? 'Artigos relacionados' : home ? 'Últimos artigos' : 'Biblioteca de artigos'}</h2>
+      {page.slug === 'blog' && <Filter items={posts} search />}
+      <div class="cards">
+        {more.slice(0, page.slug === 'blog' ? posts.length : 3).map((p) => (
+          <a data-category={p.category} href={root + 'blog/' + p.slug + '/'}>
+            <img src={photo(p.image)} alt="" loading="lazy" />
+            <small>{p.category}</small>
+            <h3>{p.title}</h3>
+            <u>Ler artigo</u>
+          </a>
+        ))}
+      </div>
+      {home && (
+        <a class="second" href={root + 'blog/'}>
+          Todos os artigos
+        </a>
+      )}
+    </section>
+  )}
+  {home && (
+    <section>
+      <h2>Perguntas frequentes</h2>
+      {faq.map((q, i) => (
+        <details data-faq={i}>
+          <summary>{q.title}</summary>
+          <p>{q.text}</p>
+        </details>
+      ))}
+    </section>
+  )}
+  {page.slug === 'contato' ? (
+    <section>
+      <Contact services={services} />
+    </section>
+  ) : page.slug === 'privacidade' ? (
+    <section>
+      <Privacy />
+    </section>
+  ) : (
+    <section>
+      <h2>Vamos organizar o próximo mês?</h2>
+      <a class="action" href={root + 'contato/'}>
+        Conversar com a Alvora
+      </a>
+    </section>
+  )}
+</Layout>
+<style>
+  .hero,
+  .split,
+  .cards {
+    display: grid;
+    align-items: center;
+    gap: clamp(24px, 4vw, 64px);
+  }
+  .hero p,
+  .intro p,
+  article {
+    font-size: 1.16rem;
+  }
+  small {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+  .hero img {
+    border-radius: 48% 48% 12px 12px;
+    height: auto;
+    box-shadow: 9px 10px var(--gold);
+  }
+  .second {
+    display: inline-block;
+    margin: 18px 12px;
+  }
+  .split img,
+  article img {
+    aspect-ratio: 1.6;
+    border-radius: 18px;
+    margin-bottom: 24px;
+    object-position: 50% 34%;
+  }
+  .metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    color: var(--accent);
+    font: 700 1.35rem var(--display);
+    margin: 14px 0;
+  }
+  .cards {
+    gap: 20px;
+    align-items: stretch;
+  }
+  .cards a {
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: white;
+    color: var(--accent);
+  }
+  .cards a:hover {
+    border-color: var(--sage);
+    text-decoration: none;
+  }
+  .cards img {
+    margin-bottom: 20px;
+    aspect-ratio: 1.6;
+    border-radius: 10px;
+  }
+  .dark {
+    padding: 6%;
+    background: var(--accent);
+    border-radius: 20px;
+    color: white;
+  }
+  .dark h2 {
+    color: white;
+  }
+  .dark small {
+    color: var(--gold);
+  }
+  .intro {
+    max-width: 860px;
+    padding-bottom: 0;
+  }
+  article {
+    max-width: 760px;
+  }
+  @media (min-width: 740px) {
+    .hero {
+      grid-template-columns: 1.1fr 1fr;
+    }
+    .split {
+      grid-template-columns: 1fr 1fr;
+    }
+    .cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 980px) {
+    .cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,50 @@
+---
+const { id, panel } = Astro.props;
+---
+
+<aside aria-label="Demonstração Webfoxy">
+  <span>
+    Projeto demonstrativo da <b>Webfoxy</b> · Empresa fictícia
+  </span>
+  <a href="/modelos/">Voltar para Webfoxy</a>
+  <a href={'/modelos/' + id + '/' + (panel ? '' : 'painel/')}>
+    {panel ? 'Explorar site' : 'Explorar painel'}
+  </a>
+  <a href="/#contato">Quero um site como este</a>
+</aside>
+<style>
+  aside {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+    background: #202126;
+    color: white;
+    font: 500 13px/1.4 system-ui;
+    padding: 8px 4%;
+    justify-content: center;
+  }
+  span {
+    margin-right: auto;
+  }
+  a {
+    color: white;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding: 5px 0;
+  }
+  a:last-child {
+    color: #ffb5a9;
+  }
+  @media (max-width: 800px) {
+    aside {
+      gap: 0 12px;
+      font-size: 12px;
+    }
+    span {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 3px;
+    }
+  }
+</style>

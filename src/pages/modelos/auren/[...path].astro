@@ -1,0 +1,277 @@
+---
+import Layout from '../../../showroom/auren/Layout.astro';
+import { projects, images, office, services, banner, faq } from '../../../showroom/auren/content';
+import Contact from '../../../showroom/Contact.astro';
+import Privacy from '../../../showroom/Privacy.astro';
+import Filter from '../../../showroom/Filter.astro';
+export function getStaticPaths() {
+  return [
+    ...Object.entries({
+      '': banner.title,
+      sobre: 'Escritório',
+      servicos: 'Serviços e processo',
+      projetos: 'Projetos',
+      contato: 'Solicitar orçamento',
+      privacidade: 'Privacidade',
+    }).map(([path, title]) => ({ params: { path: path || undefined }, props: { title } })),
+    ...projects.map((project, index) => ({
+      params: { path: 'projetos/' + project.slug },
+      props: { title: project.title, project, index },
+    })),
+  ];
+}
+const { title, project, index } = Astro.props;
+const { path } = Astro.params;
+const root = '/modelos/auren/';
+const photo = (i) => root + i + '.webp';
+const link = (p) => root + 'projetos/' + p.slug + '/';
+---
+
+<Layout title={title}>
+  {!path && (
+    <section class="cover">
+      <div>
+        <small>Arquitetura & interiores</small>
+        <h1>{banner.title}</h1>
+        <a href={root + 'projetos/'}>Conheça os projetos</a>
+      </div>
+      <img src={photo(banner.image)} alt={images[banner.image]} fetchpriority="high" />
+    </section>
+  )}
+  {(!path || path === 'projetos') && (
+    <section>
+      {path ? (
+        <>
+          <h1>Projetos</h1>
+          <Filter items={projects} />
+        </>
+      ) : (
+        <h2>Projetos selecionados</h2>
+      )}
+      <p>Estudos conceituais fictícios com imagens ilustrativas.</p>
+      <div class="projects">
+        {projects.slice(0, path ? 6 : 2).map((p, i) => (
+          <a href={link(p)} data-category={p.category}>
+            <img src={photo(p.gallery[0])} alt={images[p.gallery[0]]} loading="lazy" />
+            <small>
+              0{i + 1} / {p.category}
+            </small>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </a>
+        ))}
+      </div>
+      {!path && <a href={root + 'projetos/'}>Ver todos os projetos</a>}
+    </section>
+  )}
+  {project && (
+    <article>
+      <section>
+        <small data-category>{project.category} · Projeto conceitual</small>
+        <h1>{title}</h1>
+        <p data-description>{project.text}</p>
+      </section>
+      <div class="gallery">
+        {project.gallery.map((n, i) => (
+          <figure>
+            <img src={photo(n)} alt={images[n]} />
+            <figcaption>
+              {i ? 'Referência de atmosfera e materiais' : 'Perspectiva conceitual'}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <section class="columns">
+        {[
+          ['Conceito', project.concept],
+          ['Desafio', project.challenge],
+          ['Solução', project.solution],
+        ].map(([key, value]) => (
+          <div>
+            <h3>{key}</h3>
+            <p>{value}</p>
+          </div>
+        ))}
+      </section>
+      <div class="paging">
+        <a href={link(projects[(index + projects.length - 1) % projects.length])}>Projeto anterior</a>
+        <a href={link(projects[(index + 1) % projects.length])}>Próximo projeto</a>
+      </div>
+    </article>
+  )}
+  {(!path || path === 'sobre') && (
+    <section class="office">
+      <img src={photo(6)} alt={images[6]} loading="lazy" />
+      <div>
+        <small>O escritório</small>
+        {path ? <h1>{office.title}</h1> : <h2>{office.title}</h2>}
+        <p>{office.text}</p>
+        <a href={root + 'servicos/'}>Como trabalhamos</a>
+      </div>
+    </section>
+  )}
+  {path === 'servicos' && (
+    <>
+      <section>
+        <h1>Serviços</h1>
+        {services.map((s, i) => (
+          <div class="line">
+            <small>0{i + 1}</small>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        ))}
+      </section>
+      <section id="processo">
+        <h2>Do encontro à entrega</h2>
+        <ol>
+          <li>Entendemos os usos do espaço e as medidas disponíveis.</li>
+          <li>Definimos escopo, etapas, honorários e prazos em proposta.</li>
+          <li>Após o aceite, apresentamos estudos de layout e materiais.</li>
+          <li>Revisamos o conjunto e entregamos desenhos e especificações.</li>
+        </ol>
+      </section>
+      <section id="perguntas">
+        <h2>Perguntas frequentes</h2>
+        {faq.map(([q, a]) => (
+          <details>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </section>
+    </>
+  )}
+  {path === 'contato' ? (
+    <section>
+      <h1>Solicitar orçamento</h1>
+      <Contact services={services} budget />
+    </section>
+  ) : path === 'privacidade' ? (
+    <section>
+      <h1>Privacidade</h1>
+      <Privacy />
+    </section>
+  ) : (
+    <section class="end">
+      <h2>O que você imagina para o seu espaço?</h2>
+      <a class="action" href={root + 'contato/'}>
+        Solicitar orçamento
+      </a>
+    </section>
+  )}
+</Layout>
+<style>
+  small,
+  figcaption {
+    display: block;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    margin: 18px 0;
+  }
+  .cover,
+  .office,
+  .projects,
+  .columns,
+  .gallery,
+  .line {
+    display: grid;
+    gap: clamp(24px, 5vw, 78px);
+  }
+  .cover,
+  .office {
+    align-items: center;
+  }
+  .cover {
+    padding-top: 36px;
+  }
+  .cover img {
+    aspect-ratio: 1/1.08;
+  }
+  .cover small:before {
+    content: '';
+    display: inline-block;
+    width: 42px;
+    height: 1px;
+    margin: 0 14px 4px 0;
+    background: var(--clay);
+  }
+  .cover a,
+  .office a,
+  .paging a {
+    font-weight: 600;
+    text-decoration-color: var(--clay);
+  }
+  .projects img {
+    aspect-ratio: 1.2;
+  }
+  .projects a:nth-child(even) img {
+    aspect-ratio: 1;
+  }
+  .office img {
+    aspect-ratio: 1;
+  }
+  figure {
+    margin: 0;
+  }
+  .gallery img {
+    aspect-ratio: 1;
+  }
+  .paging {
+    display: flex;
+    gap: 18px;
+    justify-content: space-between;
+  }
+  .line,
+  .end {
+    border-top: 1px solid var(--line);
+    padding-top: 38px;
+  }
+  .end {
+    text-align: center;
+    margin-top: 40px;
+  }
+  .end h2 {
+    max-width: 19ch;
+    margin-inline: auto;
+  }
+  li {
+    padding: 16px;
+  }
+  @media (min-width: 760px) {
+    .cover {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+    .office,
+    .projects {
+      grid-template-columns: 1fr 1fr;
+    }
+    .projects a:nth-child(even) {
+      margin-top: 64px;
+    }
+    .gallery {
+      grid-template-columns: 1.25fr 1fr;
+      align-items: end;
+    }
+    .columns {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .line {
+      grid-template-columns: auto 1fr 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cover img {
+      animation: appear 0.7s ease-out;
+    }
+    @keyframes appear {
+      from {
+        opacity: 0.3;
+        transform: translateY(8px);
+      }
+    }
+  }
+</style>

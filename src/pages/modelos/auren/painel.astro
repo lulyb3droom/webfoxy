@@ -1,0 +1,50 @@
+---
+import Layout from '../../../showroom/auren/Layout.astro';
+import Panel from '../../../showroom/Panel.astro';
+---
+
+<Layout title="Ateliê digital" panel>
+  <Panel creative title="Ateliê digital" />
+</Layout>
+<script>
+  import '../../../showroom/auren/admin';
+</script>
+<style is:global>
+  .creative #tools {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 12px 0;
+    border-block: 1px solid var(--line);
+  }
+  .creative #workspace {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+  }
+  .creative #workspace > h2,
+  .creative #workspace > .group,
+  .creative .editor {
+    grid-column: 1/-1;
+  }
+  .creative article {
+    align-content: start;
+  }
+  .creative article img {
+    aspect-ratio: 1.5;
+  }
+  .creative .editor img {
+    max-width: 260px;
+    aspect-ratio: 1;
+  }
+  .creative .editor .group {
+    align-items: start;
+  }
+  .creative .editor .group > div {
+    flex: 1;
+    min-width: min(100%, 215px);
+  }
+  .creative .editor .group select {
+    width: 100%;
+  }
+  .creative .editor .group > div > * {
+    margin-bottom: 14px;
+  }
+</style>

@@ -1,0 +1,174 @@
+---
+const { title, creative = false } = Astro.props;
+---
+
+<section class:list={['panel', { creative }]}>
+  <h1>{title}</h1>
+  <p>
+    Use apenas exemplos fictícios. Alterações ficam nesta página até recarregar. A prévia é local e não
+    publica no site.
+  </p>
+  <div class="controls">
+    <slot />
+    <button id="reset">Restaurar demonstração</button>
+  </div>
+  <p tabindex="-1" id="status" role="status"></p>
+  <div class="console">
+    <div id="tools" role="group" aria-label="Módulos do painel"></div>
+    <div id="workspace"></div>
+  </div>
+</section>
+<dialog aria-label="Prévia local">
+  <form method="dialog">
+    <b>Prévia local · somente leitura</b>
+    <button autofocus>Fechar</button>
+  </form>
+  <iframe title="Prévia da página editada"></iframe>
+</dialog>
+<style is:global>
+  .panel {
+    padding-top: 36px;
+  }
+  .panel h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+  .panel h2 {
+    font-size: 2rem;
+  }
+  .panel strong {
+    display: block;
+    font-size: 1.7rem;
+  }
+  .controls,
+  .group,
+  dialog form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .panel label {
+    display: grid;
+    gap: 3px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .panel textarea {
+    min-height: 105px;
+  }
+  #tools {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-self: start;
+  }
+  #tools button {
+    text-align: left;
+    border: 0;
+    background: transparent;
+  }
+  .panel button[aria-pressed='true'],
+  .panel .primary,
+  #tools button[aria-pressed='true'] {
+    background: var(--accent);
+    color: white;
+  }
+  .console,
+  #workspace {
+    display: grid;
+    align-items: start;
+    gap: 22px;
+    min-width: 0;
+  }
+  .panel article,
+  .metric {
+    padding: 20px;
+    display: grid;
+    gap: 15px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius, 0);
+    min-width: 0;
+  }
+  .metric {
+    flex: 1;
+    min-width: 120px;
+    gap: 0;
+  }
+  .panel article p,
+  .panel article h3 {
+    margin: 0;
+  }
+  .panel .board {
+    display: grid;
+    grid-template-columns: repeat(7, 260px);
+    gap: 12px;
+    overflow: auto;
+    padding: 6px;
+    align-items: start;
+  }
+  .board > div {
+    background: #e1e9df;
+    padding: 12px;
+    border-radius: 12px;
+  }
+  .board article {
+    padding: 12px;
+    margin: 12px 0;
+    font-size: 0.9rem;
+  }
+  dialog {
+    width: min(1320px, 96vw);
+    border: none;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  dialog::backdrop {
+    background: #121815aa;
+  }
+  dialog form {
+    justify-content: space-between;
+    align-items: center;
+  }
+  iframe {
+    width: 100%;
+    height: 70dvh;
+    border: 1px solid var(--line);
+  }
+  @media (min-width: 850px) {
+    .panel:not(.creative) .console {
+      grid-template-columns: 225px minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 849px) {
+    #tools {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+    #tools button {
+      padding: 8px 10px;
+    }
+  }
+</style>
+<style is:global>
+  .panel .group > *,
+  .panel article > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .panel :is(select, input, textarea) {
+    width: 100%;
+  }
+  .panel article:focus-within {
+    border-color: var(--accent);
+  }
+  .panel .board {
+    max-width: 100%;
+  }
+  .panel #tools button:hover {
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+</style>

@@ -1,0 +1,17 @@
+:root {
+  --paper: #f7f5ef;
+  --ink: #292d2b;
+  --accent: #183d32;
+  --sage: #819b8b;
+  --gold: #c5a572;
+  --line: #ced7ce;
+  --body: 'Inter Variable', sans-serif;
+  --display: 'Manrope Variable', sans-serif;
+  --radius: 12px;
+}
+h1,
+h2,
+h3 {
+  color: var(--accent);
+  letter-spacing: -0.045em;
+}

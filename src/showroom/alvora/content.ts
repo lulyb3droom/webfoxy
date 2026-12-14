@@ -1,0 +1,171 @@
+export const services = [
+  [
+    'contabilidade-empresarial',
+    'Contabilidade empresarial',
+    'Reunimos registros de vendas, despesas e extratos em um fechamento mensal comentado.',
+    'Empresas com operações recorrentes',
+    'Conferência de saldos e leitura do resultado por período',
+    'Como começa a conciliação?',
+    'Comparamos o extrato com os lançamentos do mês e listamos as diferenças para conferência.',
+  ],
+  [
+    'gestao-fiscal',
+    'Gestão fiscal e tributária',
+    'Mapeamos a emissão de documentos e a rotina de conferência de notas e obrigações.',
+    'Negócios com diferentes operações de venda',
+    'Calendário compartilhado e identificação de documentos ausentes',
+    'Como são definidos os prazos?',
+    'A equipe analisa a atividade e confirma o calendário aplicável nas fontes oficiais.',
+  ],
+  [
+    'departamento-pessoal',
+    'Departamento pessoal',
+    'Organizamos os eventos que alimentam a folha, da admissão à programação de férias.',
+    'Empresas com funcionários',
+    'Menos retrabalho no fechamento e registro das aprovações',
+    'Quem valida os eventos?',
+    'A empresa indica uma pessoa para conferir as informações antes do fechamento.',
+  ],
+  [
+    'legalizacao',
+    'Legalização empresarial',
+    'Acompanhamos os passos para abrir, alterar ou encerrar uma empresa.',
+    'Empreendedores em fase de abertura ou mudança',
+    'Mapa de etapas e acompanhamento das pendências',
+    'O prazo é fixo?',
+    'Depende da atividade e da análise dos órgãos envolvidos.',
+  ],
+  [
+    'consultoria',
+    'Consultoria empresarial',
+    'Construímos cenários para avaliar custos, preços e necessidades de caixa.',
+    'Gestores que planejam investimentos',
+    'Comparação de alternativas e definição de metas acompanháveis',
+    'Qual é a entrega?',
+    'Um resumo das premissas, cenários e pontos de acompanhamento.',
+  ],
+  [
+    'mei',
+    'Atendimento ao MEI',
+    'Estruturamos um controle simples de vendas, despesas e documentos da atividade.',
+    'Microempreendedores individuais',
+    'Rotina de registro e visão da evolução do negócio',
+    'Posso começar com uma planilha?',
+    'Sim. Um registro com data, descrição, valor e comprovante é um ponto de partida.',
+  ],
+].map(([slug, title, text, audience, benefits, question, answer]) => ({
+  slug,
+  title,
+  text,
+  audience,
+  benefits,
+  question,
+  answer,
+}));
+export const team = [
+  {
+    title: 'Clara Monteiro',
+    text: 'Direção contábil · Traduz os números do fechamento em decisões de gestão.',
+    image: 0,
+  },
+  {
+    title: 'Caio Neri',
+    text: 'Consultoria · Acompanha o planejamento financeiro de pequenos negócios.',
+    image: 3,
+  },
+];
+export const faq = [
+  {
+    title: 'Como funciona a primeira conversa?',
+    text: 'Começamos pelas dificuldades da sua rotina e combinamos quais informações revisar primeiro.',
+  },
+  {
+    title: 'Vocês atendem profissionais autônomos?',
+    text: 'Sim. A organização parte do volume de atendimentos, dos custos e da forma de recebimento.',
+  },
+  {
+    title: 'Posso trocar de escritório?',
+    text: 'Podemos preparar um plano de transição e uma lista de documentos para a passagem entre equipes.',
+  },
+];
+export const posts = [
+  [
+    'fluxo-de-caixa',
+    'Gestão',
+    'Como prever um mês de caixa apertado',
+    'Uma venda concluída hoje pode só entrar na conta no mês seguinte. Para enxergar a diferença, organize as entradas por data de recebimento e as despesas por vencimento.',
+    'Comece pelo saldo disponível e some os movimentos de cada semana. Em uma segunda coluna, simule o atraso do maior recebimento. A primeira semana negativa indica onde rever o calendário com a equipe.',
+    '2',
+  ],
+  [
+    'rotina-mei',
+    'MEI',
+    'Uma rotina de sexta-feira para o MEI',
+    'Reserve quinze minutos para conferir vendas, cancelamentos e pagamentos da semana. Separe recebimentos por cartão que ainda não chegaram ao banco.',
+    'Guarde os comprovantes em pastas mensais e anote o que falta identificar. Na sexta seguinte, comece pelos itens em aberto. Para obrigações da atividade, consulte os canais oficiais atualizados.',
+    '0',
+  ],
+  [
+    'folha',
+    'Equipe',
+    'Fechamento da folha sem correria',
+    'Quando uma mudança de jornada chega por uma conversa informal, ela pode se perder. Defina um canal restrito para comunicar alterações e um responsável pela revisão.',
+    'Antes de encerrar o período, compare o resumo de eventos com o controle de frequência. Compartilhe apenas as informações necessárias com as pessoas autorizadas.',
+    '1',
+  ],
+  [
+    'margem',
+    'Gestão',
+    'O que sobra de cada venda?',
+    'Uma loja vende uma peça por 100 e tem 60 de custos variáveis diretamente ligados a essa venda. Sobram 40 para contribuir com as despesas fixas e o resultado.',
+    'Faça a conta separadamente por canal. Comissões, embalagem e entrega podem alterar a comparação. A margem de contribuição ainda precisa cobrir aluguel e outros gastos fixos.',
+    '3',
+  ],
+  [
+    'arquivo',
+    'Organização',
+    'Um arquivo que a equipe consegue consultar',
+    'Escolha um padrão de nomes com data, tipo de documento e uma referência interna. Faça o teste com uma pessoa que não montou a pasta.',
+    'Se a busca for demorada, reduza os níveis de pastas. Revise as permissões de leitura e combine com um profissional os critérios de retenção e descarte.',
+    '1',
+  ],
+  [
+    'contas',
+    'MEI',
+    'Separar as contas da casa e da empresa',
+    'Uma compra pessoal feita com recursos do negócio pode parecer uma despesa operacional quando a origem não é anotada. Identifique as retiradas em uma categoria separada.',
+    'Ao fechar o mês, confira se cada movimento tem uma explicação. Essa separação ajuda a entender o custo da atividade e prepara uma conversa mais objetiva com a contabilidade.',
+    '2',
+  ],
+]
+  .map(([slug, category, title, text, body, image], i) => ({
+    slug,
+    category,
+    title,
+    text,
+    body,
+    image,
+    author: team[i % 2].title,
+    reviewer: team[1 - (i % 2)].title,
+    date: '0' + (i + 1) + '/06/2026',
+    updated: '12/06/2026',
+    status: 'Publicado',
+  }))
+  .reverse();
+export const pages = [
+  {
+    slug: '',
+    title: 'Clareza nos números. Segurança nas decisões.',
+    text: 'Contabilidade e consultoria para quem quer entender o resultado do mês e planejar o próximo passo.',
+  },
+  {
+    slug: 'sobre',
+    title: 'Um escritório próximo da sua rotina',
+    text: 'Em 2018, em Ribeirão Preto, criamos a Alvora para aproximar o fechamento contábil das decisões de quem empreende. Cada reunião começa com uma pergunta do negócio.',
+  },
+  { slug: 'servicos', title: 'Serviços', text: 'Escolha a rotina que você quer organizar.' },
+  { slug: 'equipe', title: 'Equipe', text: 'Conheça os profissionais fictícios deste escritório.' },
+  { slug: 'blog', title: 'Blog', text: 'Leituras educativas para a rotina de pequenos negócios.' },
+  { slug: 'contato', title: 'Contato', text: 'Conte qual é a sua prioridade.' },
+  { slug: 'privacidade', title: 'Privacidade', text: 'Política demonstrativa da Alvora.' },
+];
