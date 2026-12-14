@@ -4,7 +4,7 @@
     "url": "https://www.webfoxy.com.br",
     "descricaoSeo": "Estúdio que cria sites e sistemas sob medida para pequenas e médias empresas, com diagnóstico, protótipo antes da construção e escopo fechado por escrito. Foco em contabilidade e advocacia.",
     "email": "",
-    "whatsapp": "",
+    "whatsapp": "5516993056023",
     "agendaUrl": "",
     "instagram": ""
   },
@@ -162,7 +162,7 @@
     "texto": "Conte o seu desafio ou agende direto uma conversa gratuita de 30 minutos. Respondo pessoalmente.",
     "botaoAgenda": "Agendar conversa gratuita",
     "botaoWhatsapp": "Chamar no WhatsApp",
-    "botaoEnviar": "Enviar mensagem",
+    "botaoEnviar": "Continuar no WhatsApp",
     "segmentos": ["Contabilidade", "Advocacia", "Outro segmento"]
   }
 }
