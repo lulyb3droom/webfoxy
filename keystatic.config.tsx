@@ -132,6 +132,8 @@ export default config({
               directory: 'public/images/sobre',
               publicPath: '/images/sobre/',
             }),
+            linkedin: fields.url({ label: 'Perfil do LinkedIn' }),
+            portfolio: fields.url({ label: 'Portfólio no Behance' }),
           },
           { label: 'Sobre mim' }
         ),

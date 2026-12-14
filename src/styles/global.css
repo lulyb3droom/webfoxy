@@ -214,6 +214,8 @@ section { padding-block: clamp(56px, 9vw, 104px); }
 .avatar { width: 200px; height: 200px; border-radius: 50%; margin-inline: auto; display: grid; place-items: center; background: var(--glass-strong); border: 1px solid var(--glass-border); box-shadow: var(--shadow); overflow: hidden; }
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
 .about .who { font-family: var(--font-title); font-weight: 700; margin-bottom: 18px; color: var(--muted); }
+.about .cta-row { margin-top: 24px; }
+@media (max-width: 559px) { .about .btn { width: 100%; padding-inline: 12px; } }
 
 /* ---------- Piloto ---------- */
 .pilot { padding: clamp(28px, 5vw, 56px); text-align: center; border-color: rgba(228, 68, 56, 0.55); }

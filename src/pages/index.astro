@@ -161,6 +161,18 @@ const faqLd = {
           <h2 id="h-sobre">{sobre.titulo}</h2>
           <p class="who">{sobre.nome} · {sobre.papel}</p>
           {sobre.paragrafos.map((p) => <p>{p}</p>)}
+          <div class="cta-row">
+            {sobre.linkedin && (
+              <a class="btn btn-ghost" href={sobre.linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M4 4h8v8" /></svg>
+              </a>
+            )}
+            {sobre.portfolio && (
+              <a class="btn btn-primary" href={sobre.portfolio} target="_blank" rel="noopener noreferrer">
+                Portfólio no Behance <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M4 4h8v8" /></svg>
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </div>
