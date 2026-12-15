@@ -46,20 +46,28 @@ export default config({
         hero: fields.object(
           {
             selo: fields.text({ label: 'Selo acima do título' }),
+            segundaLinha: fields.text({ label: 'Segunda linha' }),
+            destaque: fields.text({ label: 'Trecho em itálico' }),
             titulo: fields.text({ label: 'Título' }),
             subtitulo: fields.text({ label: 'Subtítulo', multiline: true }),
             botao: fields.text({ label: 'Botão principal' }),
             botaoSecundario: fields.text({ label: 'Botão secundário' }),
-            apoio: fields.text({ label: 'Linha de apoio' }),
+            apoio: fields.text({ label: 'Indicadores separados por ·' }),
           },
           { label: 'Topo (Hero)' }
         ),
+        projetos: fields.object({
+          titulo: fields.text({ label: 'Título' }),
+          destaque: fields.text({ label: 'Trecho em itálico' }),
+          descricao: fields.text({ label: 'Descrição' }),
+        }, { label: 'Faixa de projetos' }),
         problemas: fields.object(
           { titulo: fields.text({ label: 'Título' }), itens: textos('Situações', 'Situação') },
           { label: 'Problemas que resolvo' }
         ),
         ofertas: fields.object(
           {
+            descricao: fields.text({ label: 'Descrição' }),
             titulo: fields.text({ label: 'Título' }),
             itens: fields.array(
               fields.object({

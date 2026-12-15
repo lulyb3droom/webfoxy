@@ -13,12 +13,19 @@
     "mostrarProvaSocial": false
   },
   "hero": {
-    "selo": "Estúdio de sites e sistemas sob medida",
-    "titulo": "Sua empresa roda em planilhas e WhatsApp?",
-    "subtitulo": "Eu transformo o seu jeito de trabalhar em um sistema sob medida. Você vê o protótipo antes de pagar a construção e fica dono de tudo.",
-    "botao": "Agendar conversa gratuita",
-    "botaoSecundario": "Ver como funciona",
-    "apoio": "Sem compromisso. Você sai da conversa sabendo se faz sentido ou não."
+    "selo": "Estúdio digital",
+    "titulo": "Design, tecnologia",
+    "segundaLinha": "e estratégia para",
+    "destaque": "negócios reais.",
+    "subtitulo": "Criamos sites, sistemas e experiências digitais que conectam marcas, pessoas e resultados.",
+    "botao": "Conheça nossos serviços",
+    "botaoSecundario": "Ver projetos",
+    "apoio": "Design · Desenvolvimento · Automação · Integração com IA"
+  },
+  "projetos": {
+    "titulo": "Projetos que",
+    "destaque": "transformam.",
+    "descricao": "Explore sites e painéis de empresas fictícias em nossos projetos demonstrativos."
   },
   "problemas": {
     "titulo": "Isso parece com o seu dia a dia?",
@@ -32,21 +39,27 @@
     ]
   },
   "ofertas": {
-    "titulo": "O que eu faço",
+    "titulo": "Soluções digitais com propósito.",
+    "descricao": "Da estratégia ao desenvolvimento, unimos design, tecnologia e automação para impulsionar o seu negócio.",
     "itens": [
       {
-        "titulo": "Diagnóstico",
-        "texto": "Mapeio o processo, entrevisto a equipe e entrego escopo escrito e protótipo navegável. Você decide com clareza antes de gastar com construção.",
-        "nota": "Etapa paga"
-      },
-      {
-        "titulo": "Sites profissionais",
-        "texto": "Sites e páginas de captação que você mesmo edita, sem depender de mim.",
+        "titulo": "Sites Institucionais",
+        "texto": "Presença digital profissional, moderna e estratégica.",
         "nota": ""
       },
       {
-        "titulo": "Sistemas sob medida",
-        "texto": "Sistemas internos, portais do cliente e automações que tiram trabalho repetitivo da sua equipe.",
+        "titulo": "Sistemas e Portais",
+        "texto": "Soluções personalizadas para a sua operação.",
+        "nota": ""
+      },
+      {
+        "titulo": "Automação e Integrações",
+        "texto": "Processos mais simples, rápidos e inteligentes.",
+        "nota": ""
+      },
+      {
+        "titulo": "IA e Consultoria",
+        "texto": "Estratégia, implementação e uso inteligente da IA.",
         "nota": ""
       }
     ],
