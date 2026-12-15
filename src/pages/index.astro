@@ -1,11 +1,23 @@
 ---
+import HeroArt from '../components/HeroArt.astro';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Monitor from '@lucide/astro/icons/monitor';
+import Layers from '@lucide/astro/icons/layers';
+import Zap from '@lucide/astro/icons/zap';
+import Cpu from '@lucide/astro/icons/cpu';
+import PenTool from '@lucide/astro/icons/pen-tool';
+import Code from '@lucide/astro/icons/code-xml';
+import Workflow from '@lucide/astro/icons/workflow';
+import Sparkles from '@lucide/astro/icons/sparkles';
 import WhatsApp from '../components/WhatsApp.astro';
 import ContactFields from '../components/ContactFields.astro';
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import site from '../content/site.json';
 
-const { marca: m, secoes, hero, problemas, ofertas, processo, porque, publico, exemplos, sobre, piloto, provaSocial, faq, contato } = site;
+const { marca: m, secoes, hero, projetos, problemas, ofertas, processo, porque, publico, exemplos, sobre, piloto, provaSocial, faq, contato } = site;
+const icons = [Monitor, Layers, Zap, Cpu];
+const skills = [PenTool, Code, Workflow, Sparkles];
 const agenda = m.agendaUrl || '#contato';
 const agendaExterna = Boolean(m.agendaUrl);
 const wa = m.whatsapp ? `https://wa.me/${m.whatsapp.replace(/\D/g, '')}` : '';
@@ -20,47 +32,62 @@ const faqLd = {
 <Base>
   <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 
-  <section class="hero" aria-labelledby="h-hero">
-    <div class="wrap">
-      <div class="hero-card glass">
-        <img class="hero-fox" src="/images/logo-mark.svg" alt="" aria-hidden="true" width="340" height="370" />
-        <span class="pill">{hero.selo}</span>
-        <h1 id="h-hero">{hero.titulo}</h1>
+  <section id="inicio" class="hero" aria-labelledby="h-hero">
+    <div class="wrap columns">
+      <div class="intro">
+        <p class="eyebrow"><span>{hero.selo.slice(0,2)}</span>{hero.selo.slice(2)}</p>
+        <h1 id="h-hero">{hero.titulo} <br/>{hero.segundaLinha} <br/><em>{hero.destaque}</em></h1>
         <p class="lead">{hero.subtitulo}</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href={agenda} target={agendaExterna ? '_blank' : undefined} rel={agendaExterna ? 'noopener' : undefined}>{hero.botao}</a>
-          <a class="btn btn-ghost" href="#como-funciona">{hero.botaoSecundario}</a>
+          <a class="btn btn-primary" href="#servicos">{hero.botao}<ArrowRight aria-hidden="true" size={21}/></a>
+          <a class="btn btn-ghost" href="#projetos">{hero.botaoSecundario}</a>
         </div>
-        <p class="small-note">{hero.apoio}</p>
+        <ul class="skills">{hero.apoio.split('·').map((label,i)=>{
+          const Icon=skills[i] ?? Sparkles;
+          return <li><Icon size={15} aria-hidden="true"/>{label.trim()}</li>
+        })}</ul>
+      </div>
+      <HeroArt />
+    </div>
+  </section>
+  <section id="servicos" aria-labelledby="h-serv">
+    <div class="wrap">
+      <div class="columns service-head">
+        <div>
+          <p class="eyebrow">O que fazemos</p>
+          <h2 id="h-serv">{ofertas.titulo}</h2>
+        </div>
+        <p class="lead">{ofertas.descricao}</p>
+      </div>
+      <div class="services">
+        {ofertas.itens.map((o,i)=>{
+          const Icon=icons[i]??Monitor;
+          return <a class="service" href="#contato">
+            <Icon class="symbol" size={46} stroke-width={1.25} aria-hidden="true"/>
+            <h3>{o.titulo}</h3><p>{o.texto}</p>
+            {o.nota && <small>{o.nota}</small>}
+            <span class="round"><ArrowRight size={20} aria-hidden="true"/></span>
+          </a>
+        })}
       </div>
     </div>
+  </section>
+  <section id="projetos" aria-labelledby="h-projects">
+    <a class="project-band" href="/modelos/">
+      <img src="/images/webfoxy/projects/projects-abstract.webp" width="1500" height="600" alt="" loading="lazy"/>
+      <h2 id="h-projects">{projetos.titulo} <em>{projetos.destaque}</em></h2>
+      <p>{projetos.descricao}</p>
+      <span class="round"><ArrowRight size={28} stroke-width={1.5} aria-hidden="true"/></span>
+    </a>
   </section>
 
   <section id="problemas" aria-labelledby="h-prob">
     <div class="wrap">
+      <p class="eyebrow">Diagnóstico estratégico e técnico</p>
       <h2 id="h-prob" class="reveal">{problemas.titulo}</h2>
       <ul class="grid c3">
         {problemas.itens.map((t) => <li class="card glass problem reveal">{t}</li>)}
       </ul>
-    </div>
-  </section>
-
-  <section id="servicos" aria-labelledby="h-serv">
-    <div class="wrap">
-      <h2 id="h-serv" class="reveal">{ofertas.titulo}</h2>
-      <div class="grid c3">
-        {ofertas.itens.map((o) => (
-          <article class="card glass reveal">
-            {o.nota && <span class="tag">{o.nota}</span>}
-            <h3>{o.titulo}</h3>
-            <p>{o.texto}</p>
-          </article>
-        ))}
-      </div>
-      <div class="support glass reveal">
-        <h3>{ofertas.suporteTitulo}</h3>
-        <p>{ofertas.suporteTexto}</p>
-      </div>
     </div>
   </section>
 
@@ -76,6 +103,8 @@ const faqLd = {
           </li>
         ))}
       </ol>
+      <a class="btn btn-primary" href={agenda} target={agendaExterna ? '_blank' : undefined} rel={agendaExterna ? 'noopener' : undefined}>Agendar conversa gratuita <ArrowRight size={18} aria-hidden="true"/></a>
+      <div class="support glass reveal"><h3>{ofertas.suporteTitulo}</h3><p>{ofertas.suporteTexto}</p></div>
     </div>
   </section>
 
@@ -160,7 +189,7 @@ const faqLd = {
             : <Logo size={110} titulo="Logo da Webfoxy" />}
         </div>
         <div>
-          <h2 id="h-sobre">{sobre.titulo}</h2>
+          <p class="eyebrow">Estúdio</p><h2 id="h-sobre">{sobre.titulo}</h2>
           <p class="who">{sobre.nome} · {sobre.papel}</p>
           {sobre.paragrafos.map((p) => <p>{p}</p>)}
           <div class="cta-row">
@@ -192,7 +221,7 @@ const faqLd = {
 
   <section id="perguntas" aria-labelledby="h-faq">
     <div class="narrow">
-      <h2 id="h-faq" class="reveal">{faq.titulo}</h2>
+      <p class="eyebrow">Conteúdo</p><h2 id="h-faq" class="reveal">{faq.titulo}</h2>
       <div class="faq">
         {faq.itens.map((i) => (
           <details class="glass reveal">

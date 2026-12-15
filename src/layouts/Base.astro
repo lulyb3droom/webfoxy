@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Menu from '@lucide/astro/icons/menu';
+import Contrast from '@lucide/astro/icons/contrast';
 import Logo from '../components/Logo.astro';
 import site from '../content/site.json';
 
@@ -8,16 +11,14 @@ const { titulo, descricao = site.marca.descricaoSeo, noindex = false } = Astro.p
 const m = site.marca;
 const pageTitle = titulo ? `${titulo} | ${m.nome}` : `${m.nome} | Sites e sistemas sob medida para sua empresa`;
 const canonical = new URL(Astro.url.pathname, m.url).href;
-const agenda = m.agendaUrl || '/#contato';
 const nav = [
-  ['/#problemas', 'Problemas'],
+  ['/#inicio', 'Início'],
   ['/#servicos', 'Serviços'],
-  ['/modelos/', 'Modelos'],
-  ['/#como-funciona', 'Como funciona'],
-  ['/#para-quem', 'Para quem'],
-  ['/#sobre', 'Sobre'],
-  ['/#perguntas', 'Perguntas'],
+  ['/#projetos', 'Projetos'],
+  ['/#sobre', 'Estúdio'],
+  ['/#perguntas', 'Conteúdo'],
 ];
+const active = Astro.url.pathname === '/' ? '/#inicio' : Astro.url.pathname.startsWith('/modelos') ? '/#projetos' : '';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -41,7 +42,7 @@ const jsonLd = {
     <meta name="description" content={descricao} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#e44438" />
+    <meta name="theme-color" content="#f7f0e6" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:title" content={pageTitle} />
@@ -63,22 +64,21 @@ const jsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
-    <div class="ambient" aria-hidden="true"></div>
+
     <a class="skip" href="#conteudo">Ir para o conteúdo</a>
 
     <header class="header">
       <div class="wrap">
-        <div class="nav glass">
+        <div class="nav">
           <a class="brand" href="/" aria-label={`${m.nome}, página inicial`}>
-            <Logo size={34} /> {m.nome}
+            <Logo size={46} /> {m.nome}
           </a>
           <nav class="menu" id="menu" aria-label="Principal">
-            {nav.map(([href, rotulo]) => <a href={href}>{rotulo}</a>)}
+            {nav.map(([href, rotulo]) => <a href={href} aria-current={active===href?"location":undefined}>{rotulo}</a>)}
           </nav>
           <div class="nav-actions">
-            <button class="icon-btn" id="tema" type="button" aria-label="Alternar modo claro e escuro">◐</button>
-            <a class="btn btn-primary nav-cta" href={agenda} target={m.agendaUrl ? "_blank" : undefined} rel={m.agendaUrl ? "noopener" : undefined}>Agendar conversa</a>
-            <button class="icon-btn burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
+            <a class="btn btn-ghost nav-cta" href="/#contato">Fale conosco <ArrowRight size={18} aria-hidden="true" /></a>
+            <button class="icon-btn burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><Menu aria-hidden="true" /></button>
           </div>
         </div>
       </div>
@@ -88,7 +88,15 @@ const jsonLd = {
 
     <footer>
       <div class="wrap">
-        <div class="foot glass">
+        <nav class="footer-nav" aria-label="Atalhos">
+          <a href="/#problemas">Diagnóstico</a>
+          <a href="/#como-funciona">Como funciona</a>
+          <a href="/#para-quem">Para quem</a>
+          <a href="/modelos/">Modelos</a>
+          {m.agendaUrl && <a href={m.agendaUrl} target="_blank" rel="noopener">Agendar conversa</a>}
+          <button class="icon-btn" id="tema" type="button" aria-label="Alternar tema claro e escuro"><Contrast size={20} aria-hidden="true"/> Alternar tema</button>
+        </nav>
+        <div class="foot">
           <span>© {new Date().getFullYear()} {m.nome}. Todos os direitos reservados.</span>
           <nav aria-label="Rodapé">
             <a href="/privacidade/">Política de privacidade</a>
@@ -126,10 +134,37 @@ const jsonLd = {
         burger.addEventListener('click', function () {
           var open = menu.classList.toggle('open');
           burger.setAttribute('aria-expanded', String(open));
+          if (open) menu.querySelector('a').focus({ preventScroll: true });
+        });
+        document.addEventListener('focusin', function (event) {
+          if (menu.classList.contains('open') && !menu.contains(event.target) && event.target !== burger) {
+            menu.classList.remove('open');
+            burger.setAttribute('aria-expanded', 'false');
+          }
         });
         menu.addEventListener('click', function (e) {
           if (e.target.tagName === 'A') { menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
         });
+
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && menu.classList.contains('open')) {
+            burger.click();
+            burger.focus();
+          }
+        });
+        if (location.pathname === '/') {
+          const links = Array.from(menu.querySelectorAll('a'));
+          const targets = links.map(link => document.getElementById(link.hash.slice(1)));
+          function markCurrent() {
+            const current = targets.findLastIndex(section => section && section.getBoundingClientRect().top <= 130);
+            links.forEach((link, index) => {
+              if (index === Math.max(current, 0)) link.setAttribute('aria-current', 'location');
+              else link.removeAttribute('aria-current');
+            });
+          }
+          window.addEventListener('scroll', markCurrent, { passive: true });
+          markCurrent();
+        }
 
         var banner = document.getElementById('cookie');
         var escolha = null;
